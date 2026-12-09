@@ -21,7 +21,7 @@ struct HyprMonitor {
 
 @[heap]
 struct WsClickState {
-	ws_name         string
+	ws_id           string
 	on_click        cmd.Command
 	on_right_click  cmd.Command
 	on_middle_click cmd.Command
@@ -123,7 +123,7 @@ fn render(mut state WorkspaceState) {
 
 		if has_clicks {
 			click_state := &WsClickState{
-				ws_name:         ws.name
+				ws_id:           ws.id.str()
 				on_click:        state.on_click
 				on_right_click:  state.on_right_click
 				on_middle_click: state.on_middle_click
@@ -214,6 +214,6 @@ fn ws_on_click(widget voidptr, event &C.GdkEventButton, data voidptr) int {
 	if !c.is_set() {
 		return 0
 	}
-	spawn cmd.fire(c, state.shell, state.lua_rt, [state.ws_name])
+	spawn cmd.fire(c, state.shell, state.lua_rt, [state.ws_id])
 	return 1
 }
